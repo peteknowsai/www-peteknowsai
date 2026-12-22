@@ -111,6 +111,9 @@ components:
     padding: "22px 0 26px"
 ---
 
+> **Since 2026-12-21** the page is a run of full-width project bands, each with its own color and picture, instead of a letter with four characters. The type, ink, mark and page colors below still hold; `specs/designs/2026-12-21-portfolio.html` and `src/site.css` win where they differ from the rest of this file.
+
+
 # Design System: Pete Knows AI
 
 Recorded on 2026-11-17 from the shipped `index.html` and `src/site.css`. The locked storyboard is `specs/designs/2026-11-17-site-redo.html`. Where this file and the stylesheet disagree, the stylesheet is right and this file is stale.
