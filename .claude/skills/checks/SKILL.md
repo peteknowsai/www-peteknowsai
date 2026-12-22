@@ -25,12 +25,10 @@ subject to `.claude/skills/checks/<topic>.md` behind one line saying when to rea
 
 ## Walk
 
-- **The letter, desktop**: open `/` at 1280 by 800 → the bar with Email, Book a call and Resume; "Hi, I'm Pete."; the headline on two lines with the round portrait in line one; two green highlights; four product characters in one row; eight history rows; "Pete"; LinkedIn, GitHub, X. At 1440 the page is 1280 wide and centered.
-- **The letter, phone**: 390 wide → only Resume in the bar, the portrait beside "Hi, I'm Pete.", none in the headline, products as four rows, history with years on the right and each job title on its own line under the company. Nothing scrolls sideways down to 320.
-- **In between**: products go two by two at 1000 and below; job titles sit under the description from 641 to 1000.
-- **Links**: each product opens its own site; both booking links open the free 30-minute Cal.com page; Resume and "read my resume" serve `/resume.pdf`, two pages.
-- **Keyboard**: Tab from the top visits all 13 links in reading order, each with a 2px ring; the Resume button also lightens.
-- **Hover**: a product's picture lifts and tilts; with reduced motion on, its computed `transform` stays `none`.
+- **Desktop**: open `/` at 1280 by 800 → the bar with Email, Book a call and Resume; the headline on two lines with the round portrait after "team."; eight project bands, each with its own color and picture; PORT32 beside heySwain; eight history rows; LinkedIn, GitHub, X.
+- **Phone**: 390 wide → only Resume in the bar, no portrait in the headline, each band stacked with words above the picture, Ship's five steps down the page. Nothing scrolls sideways down to 320.
+- **Links**: Permanent Homes, HomeZero and Ship open; the four projects that aren't open have no link and say so; both booking links open the free 30-minute Cal.com page; Resume and "Read my resume" serve `/resume.pdf`, one page.
+- **Keyboard**: Tab from the top visits every link in reading order, each with a 2px ring; the Resume button also lightens.
 - **Unknown paths**: `/whatsapp.html` or any other path shows the letter, since there is no `404.html`. `/robots.txt` is a real file.
 
 ## Pass lines

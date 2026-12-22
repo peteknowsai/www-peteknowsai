@@ -2,16 +2,16 @@
 
 The source of [www.peteknowsai.xyz](https://www.peteknowsai.xyz), the personal site of Pete McCarthy.
 
-It is one page, written as a letter: who he is, the four AI products he has live, the clients he builds for, twenty years of history as a short list, and how to reach him.
+It is one page: who he is, eight projects in full-width bands with a picture of each, twenty years of history as a short list, and how to reach him.
 
 ## How it is built
 
 - `index.html` is the whole page. `src/site.css` is all of its styles.
-- The words on the page are the storyboard's, and a test compares the two. To change the copy, change `specs/designs/2026-11-17-site-redo.html` first.
+- The words on the page are the design's, and a test compares the two. To change the copy, change `specs/designs/2026-12-21-portfolio.html` first.
 - Vite builds it into `dist/`. There is no framework and no JavaScript in the build.
 - Fonts are Roboto Slab and Archivo, served from the site itself. The build loads nothing from another host and has no tracking.
 - On the live domain Cloudflare adds two scripts of its own that this repo does not ship: email address protection, which rewrites the `mailto:` links and decodes them in the browser, and its Web Analytics beacon from `static.cloudflareinsights.com`. Both are settings on the Cloudflare zone, and a `pages.dev` link has neither.
-- Pictures live in `public/images/`: the painted portrait and each product's own character.
+- Pictures live in `public/images/`: the painted portrait and one picture of each project.
 
 ## Run it
 
@@ -43,4 +43,4 @@ This only runs from a clean checkout of main. It runs the checks, then uploads `
 
 ## Design
 
-The design of record is `specs/designs/2026-11-17-site-redo.html`, a storyboard of every screen. `DESIGN.md` holds the colors, type and rules the page follows, and `PRODUCT.md` says who the site is for.
+The design of record is `specs/designs/2026-12-21-portfolio.html`. `DESIGN.md` holds the colors, type and rules the page follows, and `PRODUCT.md` says who the site is for.

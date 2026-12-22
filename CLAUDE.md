@@ -5,8 +5,8 @@ The personal site of Pete McCarthy at https://www.peteknowsai.xyz. It is one sta
 page, and no request to any other host. This repo is public: keep phone numbers and anything
 private out of files, commits and PR text.
 
-Docs home is `specs/`. The design of record is `specs/designs/2026-11-17-site-redo.html` and
-`DESIGN.md`. Product truth is `PRODUCT.md`.
+Docs home is `specs/`. The design of record is `specs/designs/2026-12-21-portfolio.html`
+(the letter it replaced is `2026-11-17-site-redo.html`) and `DESIGN.md`. Product truth is `PRODUCT.md`.
 
 ## Ship contract
 
@@ -25,6 +25,7 @@ Docs home is `specs/`. The design of record is `specs/designs/2026-11-17-site-re
 - The only booking link is the free 30-minute call, `https://cal.com/peteknowai/30min`. The account name has no "s" after "know".
 - Nothing loads from another host. Fonts come from `node_modules/@fontsource-variable/*` at build time. That is true of the build. On the live domain Cloudflare adds its email protection script and its Web Analytics beacon at the edge; both are settings on the Cloudflare zone, and a `pages.dev` link has neither.
 - Nothing moves except on hover or focus, and nothing at all under reduced motion.
-- The words on the page are the storyboard's. A test compares them, so a copy change starts in the storyboard.
+- The words on the page are the design of record's. A test compares them, so a copy change starts in `specs/designs/2026-12-21-portfolio.html`.
+- A project visitors can't open says so and has no link. When one opens, add its link, drop its "not open" line and move it out of `NOT_OPEN` in the test.
 - `public/resume.pdf` is printed from a source kept outside this repo, with the phone number and the town removed. Never commit the source.
 - There is no `404.html`, so the host serves the page itself for any unknown path. Old links land on the letter. `public/robots.txt` is there so crawlers get a real one and not the page.

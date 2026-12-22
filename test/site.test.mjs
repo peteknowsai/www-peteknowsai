@@ -17,11 +17,12 @@ const pngSize = (file) => {
 }
 
 const PRODUCTS = [
-  'https://www.cells.md/',
+  'https://www.permanenthomes.org/',
   'https://www.homezero.md/',
-  'https://www.ttowns.org/',
-  'https://www.yeoman.md/',
+  'https://github.com/peteknowsai/ship',
 ]
+// Shown on the page but not open to visitors, so each says so and none has a link.
+const NOT_OPEN = ['Once Upon a Blank', 'K Dice', 'heySwain, with AI', 'Transparent Towns']
 const FOOT = [
   'https://www.linkedin.com/in/peteknowsai',
   'https://github.com/peteknowsai',
@@ -33,30 +34,28 @@ const SITE = 'https://www.peteknowsai.xyz/'
 test('one h1 with the headline', () => {
   const h1 = html.match(/<h1[ >][\s\S]*?<\/h1>/g) || []
   assert.equal(h1.length, 1)
-  assert.match(text(h1[0]), /I build AI agents and ship them myself\./)
+  assert.match(text(h1[0]), /I used to lead the team\. Now I am the team\./)
 })
 
-test("the words are the storyboard's", () => {
-  const board = readFileSync('specs/designs/2026-11-17-site-redo.html', 'utf8')
-  const frame = (id) =>
-    board.match(new RegExp(`<template data-frame="${id}"[^>]*>([\\s\\S]*?)</template>`))[1]
-  const pieces = ['L1', 'L2'].flatMap((id) =>
-    [
-      /<div class="bar">[\s\S]*?<\/div>/g,
-      /<h1>[\s\S]*?<\/h1>/g,
-      /<p[ >][\s\S]*?<\/p>/g,
-      /<div class="crew">[\s\S]*?<\/div>/g,
-      /<div class="r">[\s\S]*?<\/div>/g,
-      /<div class="foot2">[\s\S]*?<\/div>/g,
-    ].flatMap((re) => [...frame(id).matchAll(re)].map((m) => text(m[0]))),
-  )
-  assert.ok(pieces.length >= 20, `only ${pieces.length} pieces read from the storyboard`)
-  const page = text(html)
-  for (const piece of pieces) assert.ok(page.includes(piece), `missing or reworded: ${piece}`)
+test("the words are the design of record's", () => {
+  const words = (s) => text(s.replace(/<!--[\s\S]*?-->/g, '').replace(/<svg[\s\S]*?<\/svg>/g, ''))
+  const board = words(readFileSync('specs/designs/2026-12-21-portfolio.html', 'utf8'))
+  assert.ok(board.length > 2000, `only ${board.length} characters read from the design`)
+  assert.equal(words(html.match(/<body>([\s\S]*)<\/body>/)[1]), board)
 })
 
-test('four products link to their live sites, in order', () => {
+test('the projects people can open are linked, in order', () => {
   assert.deepEqual(hrefs.filter((h) => PRODUCTS.includes(h)), PRODUCTS)
+})
+
+test('projects that are not open say so and have no link', () => {
+  for (const name of NOT_OPEN) {
+    const at = html.indexOf(`<p class="name">${name}</p>`)
+    assert.ok(at > 0, `${name} is missing`)
+    const part = html.slice(at, html.indexOf('</section>', at))
+    assert.match(part, /(isn't open|Not open) to/, name)
+    assert.doesNotMatch(part, /<a\b/, name)
+  }
 })
 
 test('the only booking is the free 30-minute call', () => {
@@ -165,5 +164,6 @@ test('the resume has no phone number and no town', () => {
   }
   assert.doesNotMatch(words, /\(?\d{3}\)?[\s.\-–]*\d{3}[\s.\-–]*\d{4}/)
   assert.doesNotMatch(words, /Paonia|Colorado/i)
-  assert.match(words, /Cells/)
+  assert.match(words, /heySwain/)
+  assert.doesNotMatch(words, /Cells/)
 })

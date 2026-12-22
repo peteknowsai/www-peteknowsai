@@ -55,9 +55,9 @@ shop, with coding agents doing most of the typing.
 
 ## Evidence on Hand
 
-- Live products: Cells (cells.md), HomeZero (homezero.md), Transparent Towns (ttowns.org),
-  Yeoman (yeoman.md).
-- Client work: CommonLight, Port32, Peggy.
+- Open to visitors: Permanent Homes (the site; its loan tool is not open yet), HomeZero, Ship.
+- Shown but not open (2026-12-21): Once Upon a Blank, K Dice, heySwain, Transparent Towns.
+- Client work: Port32, Matter with Serhant, CommonLight.
 - Career facts and numbers come from his resume, which lives outside this repo.
 - Portrait: `public/images/portrait.jpg`, the painted picture. His LinkedIn photo is not used here.
 - There are no testimonials, press mentions, customer logos or usage numbers for the 2025
